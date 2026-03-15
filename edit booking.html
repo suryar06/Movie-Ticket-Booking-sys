@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Booking</title>
+    <style>
+        body {
+            background-color: black;
+            color: gold;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        form {
+            background: rgba(255, 215, 0, 0.1);
+            display: inline-block;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            display: block;
+            margin: 10px auto;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            width: 250px;
+        }
+
+        button {
+            background-color: gold;
+            border: none;
+            padding: 10px 20px;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>✏️ Edit Booking</h2>
+    <form method="POST">
+        <input type="text" name="name" value="{{ booking[1] }}" required>
+        <input type="email" name="email" value="{{ booking[2] }}" required>
+        <input type="text" name="movie_title" value="{{ booking[3] }}" required>
+        <input type="date" name="date" value="{{ booking[4] }}" required>
+        <input type="text" name="showtime" value="{{ booking[5] }}" required>
+        <input type="text" name="seats" value="{{ booking[6] }}" required>
+        <button type="submit">Update Booking</button>
+    </form>
+</body>
+
+</html>

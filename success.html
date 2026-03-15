@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmed – CineVerse</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #000, #111);
+            color: #f5c518;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .ticket {
+            background: #111;
+            width: 450px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(245, 197, 24, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .ticket::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #f5c518, transparent);
+            animation: slide 3s linear infinite;
+        }
+
+        @keyframes slide {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        h1 {
+            color: #f5c518;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px rgba(245, 197, 24, 0.6);
+        }
+
+        p {
+            color: #ddd;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #f5c518;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: linear-gradient(90deg, #f5c518, #d4a017);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 0 15px rgba(245, 197, 24, 0.4);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(245, 197, 24, 0.8);
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ticket">
+        <h1>🎉 Booking Confirmed!</h1>
+        <p>Thank you, <span class="highlight">{{ name }}</span>!</p>
+        <p>Your ticket for <span class="highlight">{{ movie_title }}</span> has been successfully booked.</p>
+
+        <p>
+            📅 Date: <span class="highlight">{{ date }}</span><br>
+            🕒 Show Time: <span class="highlight">{{ showtime }}</span><br>
+            💺 Seats: <span class="highlight">{{ seats }}</span><br>
+            📧 Confirmation sent to: <span class="highlight">{{ email }}</span>
+        </p>
+
+        <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+    </div>
+
+    <footer>© 2025 CineVerse — Gold Class Experience 🍿</footer>
+</body>
+
+</html>

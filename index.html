@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CineVerse - Home</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #000, #111);
+      font-family: 'Poppins', sans-serif;
+      color: gold;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 40px;
+      box-shadow: 0 0 10px gold;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo h1 {
+      font-size: 24px;
+      color: gold;
+    }
+
+    .admin-logo {
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .admin-logo:hover {
+      transform: scale(1.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 30px;
+      color: gold;
+    }
+
+    .movies {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .movie-card {
+      background: rgba(255, 215, 0, 0.05);
+      border: 1px solid gold;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+      transition: 0.3s;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px gold;
+    }
+
+    .movie-card img {
+      width: 100%;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .movie-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .movie-card p {
+      font-size: 14px;
+    }
+
+    .book-btn {
+      display: inline-block;
+      background-color: gold;
+      color: black;
+      padding: 8px 15px;
+      border-radius: 6px;
+      margin: 10px 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .book-btn:hover {
+      background-color: #d4af37;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="/static/images/logo.png" alt="CineVerse Logo">
+      <h1></h1>
+    </div>
+
+    <!-- 🔐 Admin Access Button -->
+    <a href="/admin_login" title="Admin Login">
+      <img src="/static/images/admin.png" alt="Admin" class="admin-logo">
+    </a>
+  </header>
+
+  <h2>Now Showing 🍿</h2>
+  <div class="movies">
+    {% for movie in movies %}
+    <div class="movie-card">
+      <img src="/static/{{ movie.poster }}" alt="{{ movie.title }}">
+      <h3>{{ movie.title }}</h3>
+      <p>Duration: {{ movie.duration }}</p>
+      <a href="/book/{{ movie.id }}" class="book-btn">Book Now</a>
+    </div>
+    {% endfor %}
+  </div>
+</body>
+
+</html>
